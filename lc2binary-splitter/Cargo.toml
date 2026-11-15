@@ -1,0 +1,29 @@
+[package]
+name = "lc2binary-splitter"
+version = "0.1.0"
+edition = "2021"
+
+[lib]
+name = "lc2binary_splitter"
+
+[[bin]]
+name = "lc2binary-splitter"
+path = "src/main.rs"
+
+[dependencies]
+clap = { version = "4.5", features = ["derive"] }
+serde = { version = "1.0", features = ["derive"] }
+serde_json = "1.0"
+sha2 = "0.10"
+thiserror = "2.0"
+
+[target.'cfg(target_os = "linux")'.dependencies]
+libc = "0.2"
+
+[dev-dependencies]
+tempfile = "3.14"
+assert_cmd = "2.0"
+predicates = "3.1"
+
+[build-dependencies]
+winres = "0.1"
