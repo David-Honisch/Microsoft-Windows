@@ -1,0 +1,192 @@
+{
+  "schemaVersion": 1,
+  "defaultProfileId": "filesystem",
+  "recipes": [
+    {
+      "id": "relay-workspace-files-bundled-v1",
+      "templateId": "filesystem",
+      "label": "Relay Workspace Files (Bundled)",
+      "providerVersion": "1.0.0",
+      "launch": {
+        "program": {
+          "bundled": "relay-workspace-files-server"
+        },
+        "programSha256": "46ed4978b7697415ac8f54045c046a8e69259637c5bbe12a4a84062c035a7b98",
+        "args": [
+          {
+            "literal": "--config"
+          },
+          {
+            "managedConfig": "workspace-files-v1"
+          }
+        ],
+        "cwd": {
+          "kind": "managedPrivateDir"
+        },
+        "fixedEnv": {}
+      },
+      "allowedTools": [
+        "list_files",
+        "read_file"
+      ]
+    },
+    {
+      "id": "relay-sqlite-bundled-v1",
+      "templateId": "sqlite",
+      "label": "SQLite Database (Bundled)",
+      "providerVersion": "1.0.0",
+      "launch": {
+        "program": {
+          "bundled": "relay-sqlite-server"
+        },
+        "programSha256": "33813b41dfdff0a484b4f648cbc4dd2d53d24db6b78918925a467905ce8c77fd",
+        "args": [
+          {
+            "literal": "--config"
+          },
+          {
+            "managedConfig": "sqlite-v1"
+          }
+        ],
+        "cwd": {
+          "kind": "managedPrivateDir"
+        },
+        "fixedEnv": {}
+      },
+      "allowedTools": [
+        "list_tables",
+        "describe_table",
+        "list_indexes",
+        "query_readonly"
+      ]
+    },
+    {
+      "id": "relay-git-bundled-v1",
+      "templateId": "git",
+      "label": "Git Repository (Bundled)",
+      "providerVersion": "1.0.0",
+      "launch": {
+        "program": {
+          "bundled": "relay-git-server"
+        },
+        "programSha256": "a04cd9bb7b140e855ebe665ab7071cb007ef0746ef77b9b975d26734ddccf7da",
+        "args": [
+          {
+            "literal": "--config"
+          },
+          {
+            "managedConfig": "git-v1"
+          }
+        ],
+        "cwd": {
+          "kind": "managedPrivateDir"
+        },
+        "fixedEnv": {}
+      },
+      "allowedTools": [
+        "git_status",
+        "git_log",
+        "git_show",
+        "git_diff",
+        "git_list_branches"
+      ]
+    },
+    {
+      "id": "relay-notes-bundled-v1",
+      "templateId": "memory-notes",
+      "label": "Local Notes (Bundled)",
+      "providerVersion": "1.0.0",
+      "launch": {
+        "program": {
+          "bundled": "relay-notes-server"
+        },
+        "programSha256": "9c2379b9c111af85dcebd6d77094030fe215094d098cd317a65af71c2047efaf",
+        "args": [
+          {
+            "literal": "--config"
+          },
+          {
+            "managedConfig": "notes-v1"
+          }
+        ],
+        "cwd": {
+          "kind": "managedPrivateDir"
+        },
+        "fixedEnv": {}
+      },
+      "allowedTools": [
+        "search_notes",
+        "get_note",
+        "list_notes"
+      ]
+    },
+    {
+      "id": "relay-web-fetch-bundled-v1",
+      "templateId": "web-fetch",
+      "label": "Web Fetch (Bundled)",
+      "providerVersion": "1.0.0",
+      "launch": {
+        "program": {
+          "bundled": "relay-web-fetch-server"
+        },
+        "programSha256": "ccd9258e5a2d8c544ff428e4ac94674d84498c93e5d59148f0789368a097f849",
+        "args": [
+          {
+            "literal": "--config"
+          },
+          {
+            "managedConfig": "web-fetch-v1"
+          }
+        ],
+        "cwd": {
+          "kind": "managedPrivateDir"
+        },
+        "fixedEnv": {}
+      },
+      "allowedTools": [
+        "fetch_url"
+      ]
+    },
+    {
+      "id": "relay-java-local-inspector-bundled-v1",
+      "templateId": "custom",
+      "policyId": "java-local-inspector-v1",
+      "label": "Java Local Inspector (Bundled)",
+      "providerVersion": "1.0.0",
+      "optionSchema": {
+        "rootPath": "absolutePath",
+        "maxReadBytes": "integer",
+        "maxSearchResults": "integer",
+        "maxSearchBytes": "integer",
+        "requestTimeoutMs": "integer"
+      },
+      "launch": {
+        "program": {
+          "bundled": "relay-java-local-inspector-server"
+        },
+        "programSha256": "8271cc13bbdd216d80b9caa3ef23a3ab1f3ba51822e366d0d606648b3fe2373b",
+        "args": [
+          {
+            "literal": "--config"
+          },
+          {
+            "managedConfig": "java-local-inspector-v1"
+          }
+        ],
+        "cwd": {
+          "kind": "managedPrivateDir"
+        },
+        "fixedEnv": {}
+      },
+      "allowedTools": [
+        "list_files",
+        "read_file",
+        "search_text",
+        "stat_path",
+        "navigate_tree",
+        "preview_json",
+        "summarize_csv"
+      ]
+    }
+  ]
+}
