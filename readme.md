@@ -53,6 +53,7 @@ https://github.com/David-Honisch/Microsoft-Windows/tree/master/docs
 
 ## Latest Projects:
 
+- https://github.com/David-Honisch/Microsoft-Windows/tree/master/lc2mcp_relay - web llm and mcp server connector and inspector
 - https://github.com/David-Honisch/Microsoft-Windows/tree/master/lc2commander - My new simple File Explorer forking norton commander ui
 - https://github.com/David-Honisch/Microsoft-Windows/tree/master/lc-installer
 - https://github.com/David-Honisch/Microsoft-Windows/tree/master/lc2sqliteeditor
