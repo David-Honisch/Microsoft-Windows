@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "defaultProfileId": "filesystem",
+  "defaultProfileId": "sqlite",
   "recipes": [
     {
       "id": "relay-workspace-files-bundled-v1",
@@ -11,7 +11,7 @@
         "program": {
           "bundled": "relay-workspace-files-server"
         },
-        "programSha256": "46ed4978b7697415ac8f54045c046a8e69259637c5bbe12a4a84062c035a7b98",
+        "programSha256": "443c4730d10efa98eb72aedf61fc9d4304f110865f584875c1e365cb6490cca1",
         "args": [
           {
             "literal": "--config"
@@ -39,7 +39,7 @@
         "program": {
           "bundled": "relay-sqlite-server"
         },
-        "programSha256": "33813b41dfdff0a484b4f648cbc4dd2d53d24db6b78918925a467905ce8c77fd",
+        "programSha256": "db4f8199382fb40498aefde27f30f904396689e4b57dd43356b4a02d381379a8",
         "args": [
           {
             "literal": "--config"
@@ -69,7 +69,7 @@
         "program": {
           "bundled": "relay-git-server"
         },
-        "programSha256": "a04cd9bb7b140e855ebe665ab7071cb007ef0746ef77b9b975d26734ddccf7da",
+        "programSha256": "8bf147e195952d438ca15c085962286148fb8130a33f8dfd7fc07c5852347213",
         "args": [
           {
             "literal": "--config"
@@ -100,7 +100,7 @@
         "program": {
           "bundled": "relay-notes-server"
         },
-        "programSha256": "9c2379b9c111af85dcebd6d77094030fe215094d098cd317a65af71c2047efaf",
+        "programSha256": "4e99c5e5e27006eafc7323412b7efae3a9ce2ab59783066724802397d545cd2f",
         "args": [
           {
             "literal": "--config"
@@ -129,7 +129,7 @@
         "program": {
           "bundled": "relay-web-fetch-server"
         },
-        "programSha256": "ccd9258e5a2d8c544ff428e4ac94674d84498c93e5d59148f0789368a097f849",
+        "programSha256": "07f00aebc887d7855192072410827683fe58fd00881099efbd0908acd03bb4b6",
         "args": [
           {
             "literal": "--config"
@@ -164,7 +164,7 @@
         "program": {
           "bundled": "relay-java-local-inspector-server"
         },
-        "programSha256": "8271cc13bbdd216d80b9caa3ef23a3ab1f3ba51822e366d0d606648b3fe2373b",
+        "programSha256": "bbaa66160b9a7e9d4092bfa418ae85232b68118de6562ac51558b7d4632f6ddf",
         "args": [
           {
             "literal": "--config"
