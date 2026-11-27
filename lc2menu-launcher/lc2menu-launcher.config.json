@@ -1,0 +1,30 @@
+{
+  "schema_version": 1,
+  "paths": {
+    "menu_dir": "./"
+  },
+  "ui": {
+    "panel_width_percent": 70,
+    "panel_height_percent": 70,
+    "header_title": "LC2Menu Launcher ",
+    "header_subtitle": "— launchable files in resources/menu",
+    "programs_title": " Programs ",
+    "status_title": " Status ",
+    "empty_list_text": "  No launchable programs",
+    "highlight_symbol": "› ",
+    "poll_interval_ms": 250
+  },
+  "extension_handlers": {
+    ".exe": { "program": "{path}" },
+    ".com": { "program": "{path}" },
+    ".bat": { "program": "cmd.exe", "args": ["/d", "/c", "{path}"] },
+    ".cmd": { "program": "cmd.exe", "args": ["/d", "/c", "{path}"] },
+    ".msi": { "program": "msiexec.exe", "args": ["/i", "{path}"] },
+    ".lnk": { "program": "cmd.exe", "args": ["/d", "/c", "start", "", "{path}"] },
+    ".ps1": { "program": "powershell.exe", "args": ["-NoLogo", "-NoProfile", "-ExecutionPolicy", "Bypass", "-File", "{path}"] },
+    ".jar": { "program": "java.exe", "args": ["-jar", "{path}"] },
+    ".py": { "program": "python.exe", "args": ["{path}"] },
+    ".js": { "program": "node.exe", "args": ["{path}"] },
+    ".vbs": { "program": "cscript.exe", "args": ["//NoLogo", "{path}"] }
+  }
+}
