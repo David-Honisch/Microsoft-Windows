@@ -13,6 +13,7 @@ coming soon:
 ## Download
 
 <a href="https://raw.githubusercontent.com/David-Honisch/Microsoft-Windows/refs/heads/master/LC2Editor/LC2Editor.exe"><img src="https://www.letztechance.org/img.png?width=400&height=400&image=logo.png&text=LC2Editor.exe&r=20&g=20&b=20&test=" alt="LC2Navigator2025/26 Installer Screenshot" width="400" /></a>
+
 ### structure
 
 ├── LC2Editor.nsi
