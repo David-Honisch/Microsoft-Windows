@@ -56,14 +56,14 @@
   },
   "api": {
     "all2": "https://www.letztechance.org/webservices/client.php?q=getListJSON&value1=1&value2=1",
-	"all": "https://www.letztechance.org/lc",
+    "all": "https://www.letztechance.org/lc",
     "news": "https://www.letztechance.org/lc",
-	"news3": "https://www.letztechance.org/webservices/client.php?q=getListJSON&value1=1&value2=1",
+    "news3": "https://www.letztechance.org/webservices/client.php?q=getListJSON&value1=1&value2=1",
     "news_2": "https://www.letztechance.org/webservices/client.php?q=getListJSON&value1=20&value2=1",
     "downloads2": "https://www.letztechance.org/webservices/client.php?q=getListJSON&value1=20&value2=1",
-	"downloads": "https://www.letztechance.org/lc",
+    "downloads": "https://www.letztechance.org/lc",
     "news_api": [
-	  {
+      {
         "id": "lc2news",
         "label": "lc2news",
         "rss": "https://www.letztechance.org/index.php?q=rssreader&value1=1&value2=1",
@@ -103,11 +103,11 @@
       "enter_a_command": "Enter a command",
       "enter_a_email": "Enter an e-mail address",
       "enter_any_cmd": "Enter an command...echo Hello or select * from users limit 1",
-	  "news": "https://www.letztechance.org/lc",
+      "news": "https://www.letztechance.org/lc",
       "news22": "https://www.letztechance.org/webservices/client.php?q=getListJSON&value1=1&value2=1",
       "news_2": "https://www.letztechance.org/webservices/client.php?q=getListJSON&value1=20&value2=1",
       "downloads2": "https://www.letztechance.org/webservices/client.php?q=getListJSON&value1=20&value2=1",
-	  "downloads": "https://www.letztechance.org/lc"
+      "downloads": "https://www.letztechance.org/lc"
     }
   },
   "more": [
@@ -209,9 +209,44 @@
       "file_name": "lc2extract.exe"
     },
     {
-      "id": "apache-maven.zip",
-      "url": "https://github.com/David-Honisch/Microsoft-Windows/raw/refs/heads/master/LC2Navigator2027/plugins/build/apache-maven.zip",
-      "file_name": "apache-maven.zip"
+      "id": "lc2sqliteeditor",
+      "url": "https://github.com/David-Honisch/Microsoft-Windows/raw/refs/heads/master/lc2sqliteeditor/lc2sqliteeditor.exe",
+      "file_name": "lc2sqliteeditor.exe"
+    },
+    {
+      "id": "backend.exe",
+      "url": "https://github.com/David-Honisch/Microsoft-Windows/raw/refs/heads/master/lc2opencalendar/dist/backend.exe",
+      "file_name": "backend.exe"
+    },
+    {
+      "id": "backend.config.json",
+      "url": "https://github.com/David-Honisch/Microsoft-Windows/raw/refs/heads/master/lc2opencalendar/dist/backend.config.json",
+      "file_name": "backend.config.json"
+    },
+    {
+      "id": "lc2media-viewer.exe",
+      "url": "https://github.com/David-Honisch/Microsoft-Windows/raw/refs/heads/master/lc2media-viewer/lc2media-viewer.exe",
+      "file_name": "lc2media-viewer.exe"
+    },
+    {
+      "id": "run.backend.bat",
+      "url": "https://github.com/David-Honisch/Microsoft-Windows/raw/refs/heads/master/lc2opencalendar/dist/run.backend.bat",
+      "file_name": "run.backend.bat"
+    },
+    {
+      "id": "desktop.part1.rar",
+      "url": "https://github.com/David-Honisch/Microsoft-Windows/raw/refs/heads/master/lc2opencalendar/dist/desktop.part1.rar",
+      "file_name": "desktop.part1.rar"
+    },
+    {
+      "id": "desktop.part2.rar",
+      "url": "https://github.com/David-Honisch/Microsoft-Windows/raw/refs/heads/master/lc2opencalendar/dist/desktop.part2.rar",
+      "file_name": "desktop.part2.rar"
+    },
+    {
+      "id": "desktop.part3.rar",
+      "url": "https://github.com/David-Honisch/Microsoft-Windows/raw/refs/heads/master/lc2opencalendar/dist/desktop.part3.rar",
+      "file_name": "desktop.part3.rar"
     }
   ]
 }
