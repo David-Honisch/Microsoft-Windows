@@ -8,10 +8,23 @@ The new official LC UI - Windows Build (Linux, MacOs coming soon...) - 64 Bit re
 
 <a href="https://github.com/David-Honisch/Microsoft-Windows/raw/refs/heads/master/LC2Navigator2027/LC2Navigator2027install.exe"><img src="../lc2nav.png?width=400&height=400&image=logo.png&text=LC2Navigator2027%20(Alpha) Installer&r=20&g=20&b=20&test=" alt="LC2Navigator2027 Installer Screenshot" width="400" /></a>
 
-## Download Installer
+## Windows Download Installer
 
 - <a href="https://github.com/David-Honisch/Microsoft-Windows/raw/refs/heads/master/LC2Navigator2027/LC2Navigator2027install.exe" target="_blank">LC2Navigator2027 x64 Installer(32Bit)</a>
 - <https://github.com/David-Honisch/Microsoft-Windows/raw/refs/heads/master/LC2Navigator2027/LC2Navigator2027install.exe>
+
+Permanent Link:
+<https://www.letztechance.org/read-20-35.html>
+
+## Linux Download Installer
+
+- https://github.com/David-Honisch/Microsoft-Windows/raw/refs/heads/master/LC2Navigator2027/release-builds/linux/
+
+- <a href="https://github.com/David-Honisch/Microsoft-Windows/raw/refs/heads/master/LC2Navigator2027/release-builds/linux/exe.zip" target="_blank">LC2Navigator2027 x64 Linux Executable</a>
+- <a href="https://github.com/David-Honisch/Microsoft-Windows/raw/refs/heads/master/LC2Navigator2027/release-builds/linux/gui.zip" target="_blank">LC2Navigator2027 x64 Linux App</a>
+- <a href="https://github.com/David-Honisch/Microsoft-Windows/raw/refs/heads/master/LC2Navigator2027/release-builds/linux/app.zip" target="_blank">LC2Navigator2027 x64 Linux Resources</a>
+- <a href="https://github.com/David-Honisch/Microsoft-Windows/raw/refs/heads/master/LC2Navigator2027/plugins/assets.zip" target="_blank">LC2Navigator2027 x64 Linux required assets</a>
+- <https://github.com/David-Honisch/Microsoft-Windows/raw/refs/heads/master/LC2Navigator2027/release-builds/linux/>
 
 Permanent Link:
 <https://www.letztechance.org/read-20-35.html>
