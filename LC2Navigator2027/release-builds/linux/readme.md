@@ -14,6 +14,88 @@ LC2Navigator 2027 Edition - 1st alpha
 - <a href="https://github.com/David-Honisch/Microsoft-Windows/raw/refs/heads/master/LC2Navigator2027/plugins/assets.zip" target="_blank">LC2Navigator2027 x64 Linux required assets</a>
 - <https://github.com/David-Honisch/Microsoft-Windows/raw/refs/heads/master/LC2Navigator2027/release-builds/linux/>
 
+### LC2Navigator screenshot
+
+<img src="https://github.com/David-Honisch/LC2Navigator2024/raw/main/LC2Navigator2025/LC2Navigator2026.jpg" alt="LC2Navigator2024 Screenshot" width="400" />
+
+## What is "LC2Navigator" app?
+
+It is a UI Database redirecting IO, News, Links, Grabbing, Server,  Services, Container Orchestration, Building OS Software
+and local AI system
+based on Electron,Tauri, Apache Cordova, NodeJS Javascript SQLite,Python and many more software, tools and languages...
+
+Please notice:Docker or Podman have to be installed.
+Please notice:Java have to be installed.
+Please notice:Python have to be installed.
+
+## What is "LC2Navigator" structrure?
+
+	┌─────────────────────────────────────────────────────────────┐
+	│               LC2Navigator2027 Desktop App                  │
+	└─────────────────────────────────────────────────────────────┘
+								▲
+								│ execute
+								│
+	┌─────────────────────────────────────────────────────────────┐
+	│      LC2Navigator2027 Desktop Applications                  │
+	│                                                             │
+	│      - any application                                      │
+	│      - ...                                                  │
+	└─────────────────────────────────────────────────────────────┘
+								▲
+								│ requests
+								│       
+
+	┌─────────────────────────────────────────────────────────────┐
+	│               Apache, PHP, MySQL Service                    │
+	│                 (Port 84, Port 3036)                        │
+	│  ┌──────────────┐              ┌──────────────┐             │
+	│  │   Database   │      AND     │   PHP        │             │
+	│  │   Backend    │              │   Backend    │             │
+	│  └──────────────┘              └──────────────┘             │
+	└─────────────────────────────────────────────────────────────┘
+								▲
+								│ Token Validation
+								│       
+
+	┌─────────────────────────────────────────────────────────────┐
+	│                    Authentication Service                   │
+	│                      (Port 8000)                            │
+	│  ┌──────────────┐              ┌──────────────┐             │
+	│  │   Database   │      OR      │     LDAP     │             │
+	│  │   Backend    │              │   Backend    │             │
+	│  └──────────────┘              └──────────────┘             │
+	└─────────────────────────────────────────────────────────────┘
+								▲
+								│ Token Validation
+								│
+			┌───────────────────┴───────────────────┐
+			│                                       │
+	┌───────▼────────┐                    ┌────────▼───────┐
+	│   Service 1    │                    │   Service 2    │
+	│ User Management│                    │ Data Analytics │
+	│  (Port 8001)   │                    │  (Port 8002)   │
+	└────────────────┘                    └────────────────┘
+
+This is only the basic structure. There are many applications and services coming soon...	
+
+### Plugin screenshot
+
+<img src="LC2OpenAI.jpg" alt="Plugins screenshot - example: LC2OpenAI Screenshot" width="400" />
+
+### Checking all requirements Plugin screenshot
+
+<img src="req.png" alt="Checking all requirements screenshot" width="400" />
+
+## Source
+
+- <https://letztechance.org>
+- <a href="https://www.letztechance.org/">LetzteChance.Org</a>
+- <a href="https://www.letztechance.org/vue/">LC powered by vue)</a>
+- <a href="https://www.letztechance.org/dist/">LC powered by angular)</a>
+
+
+
 # fixing missing libraries
 
 error while loading shared libraries: libnss3.so: cannot open shared object file: No such file or directory
@@ -581,102 +663,6 @@ sudo apt update && sudo apt install -y \
   libnspr4
 sudo ldconfig
 
-### LC2Navigator screenshot
-
-<img src="https://github.com/David-Honisch/LC2Navigator2024/raw/main/LC2Navigator2025/LC2Navigator2026.jpg" alt="LC2Navigator2024 Screenshot" width="400" />
-
-## What is "LC2Navigator" app?
-
-It is a UI Database redirecting IO, News, Links, Grabbing, Server,  Services, Container Orchestration, Building OS Software
-and local AI system
-based on Electron,Tauri, Apache Cordova, NodeJS Javascript SQLite,Python and many more software, tools and languages...
-
-Please notice:Docker or Podman have to be installed.
-Please notice:Java have to be installed.
-Please notice:Python have to be installed.
-
-## What is "LC2Navigator" structrure?
-
-	┌─────────────────────────────────────────────────────────────┐
-	│               LC2Navigator2027 Desktop App                  │
-	└─────────────────────────────────────────────────────────────┘
-								▲
-								│ execute
-								│
-	┌─────────────────────────────────────────────────────────────┐
-	│      LC2Navigator2027 Desktop Applications                  │
-	│                                                             │
-	│      - any application                                      │
-	│      - ...                                                  │
-	└─────────────────────────────────────────────────────────────┘
-								▲
-								│ requests
-								│       
-
-	┌─────────────────────────────────────────────────────────────┐
-	│               Apache, PHP, MySQL Service                    │
-	│                 (Port 84, Port 3036)                        │
-	│  ┌──────────────┐              ┌──────────────┐             │
-	│  │   Database   │      AND     │   PHP        │             │
-	│  │   Backend    │              │   Backend    │             │
-	│  └──────────────┘              └──────────────┘             │
-	└─────────────────────────────────────────────────────────────┘
-								▲
-								│ Token Validation
-								│       
-
-	┌─────────────────────────────────────────────────────────────┐
-	│                    Authentication Service                   │
-	│                      (Port 8000)                            │
-	│  ┌──────────────┐              ┌──────────────┐             │
-	│  │   Database   │      OR      │     LDAP     │             │
-	│  │   Backend    │              │   Backend    │             │
-	│  └──────────────┘              └──────────────┘             │
-	└─────────────────────────────────────────────────────────────┘
-								▲
-								│ Token Validation
-								│
-			┌───────────────────┴───────────────────┐
-			│                                       │
-	┌───────▼────────┐                    ┌────────▼───────┐
-	│   Service 1    │                    │   Service 2    │
-	│ User Management│                    │ Data Analytics │
-	│  (Port 8001)   │                    │  (Port 8002)   │
-	└────────────────┘                    └────────────────┘
-
-This is only the basic structure. There are many applications and services coming soon...	
-
-### Plugin screenshot
-
-<img src="LC2OpenAI.jpg" alt="Plugins screenshot - example: LC2OpenAI Screenshot" width="400" />
-
-### Checking all requirements Plugin screenshot
-
-<img src="req.png" alt="Checking all requirements screenshot" width="400" />
-
-## Source
-
-- <https://letztechance.org>
-- <a href="https://www.letztechance.org/">LetzteChance.Org</a>
-- <a href="https://www.letztechance.org/vue/">LC powered by vue)</a>
-- <a href="https://www.letztechance.org/dist/">LC powered by angular)</a>
-
-## Windows 64 Bit
-
-### Installer
-
-- <a href="https://raw.githubusercontent.com/David-Honisch/Microsoft-Windows/refs/heads/master/LC2Navigator2026/LC2Navigator2026install.exe" target="_blank">LC2Navigator2026 x64 install.exe</a>
-- <https://raw.githubusercontent.com/David-Honisch/Microsoft-Windows/refs/heads/master/LC2Navigator2026/LC2Navigator2026install.exe>
-
-The installer is only 32 Bit but the appication is optimized for x64 machines/os.
-
-Permanent Link:
-<https://www.letztechance.org/read-20-35.html>
-
-## Linux 64 Bit Installer
-
-(coming soon)
-<https://www.letztechance.org/read-20-40.html>
 
 ## HomePage - Permanent Link:LC2Navigator2025install.exe (Microsoft Windows x64)
 
