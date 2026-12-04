@@ -16,7 +16,7 @@ LC2Navigator 2027 Edition - 1st alpha
 
 ### LC2Navigator screenshot
 
-<img src="https://github.com/David-Honisch/LC2Navigator2024/raw/main/LC2Navigator2025/LC2Navigator2026.jpg" alt="LC2Navigator2024 Screenshot" width="400" />
+<img src="https://github.com/David-Honisch/Microsoft-Windows/raw/refs/heads/master/lc2nav.png?width=400&height=400&image=logo.png&text=LC2Navigator2027%20(Alpha)%20Installer&r=20&g=20&b=20&test=" alt="LC2Navigator2027 Screenshot" width="400" />
 
 ## What is "LC2Navigator" app?
 
@@ -81,7 +81,7 @@ This is only the basic structure. There are many applications and services comin
 
 ### Plugin screenshot
 
-<img src="LC2OpenAI.jpg" alt="Plugins screenshot - example: LC2OpenAI Screenshot" width="400" />
+<img src="../../LC2OpenAI.jpg" alt="Plugins screenshot - example: LC2OpenAI Screenshot" width="400" />
 
 ### Checking all requirements Plugin screenshot
 
