@@ -40,7 +40,7 @@ It is not inside the google play store.
 
 ### LC2Navigator screenshot
 
-<img src="https://github.com/David-Honisch/LC2Navigator2024/raw/main/LC2Navigator2025/LC2Navigator2026.jpg" alt="LC2Navigator2024 Screenshot" width="400" />
+<a href="https://github.com/David-Honisch/Microsoft-Windows/raw/refs/heads/master/LC2Navigator2027/LC2Navigator2027install.exe"><img src="../lc2nav.png?width=400&height=400&image=logo.png&text=LC2Navigator2027%20(Alpha) Installer&r=20&g=20&b=20&test=" alt="LC2Navigator2027 Installer Screenshot" width="400" /></a>
 
 ## What is "LC2Navigator" app?
 
