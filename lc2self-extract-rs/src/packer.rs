@@ -1,5 +1,5 @@
 use clap::Parser;
-use self_extract_rs::{Loader, Packer};
+use lc2self_extract::Packer;
 
 #[derive(Parser, Debug)]
 #[command(name = "packer")]
@@ -24,6 +24,7 @@ struct Args {
 }
 
 fn main() {
+    println!("{} v{} (c) 2026 by {}", env!("CARGO_PKG_NAME"), env!("CARGO_PKG_VERSION"), env!("CARGO_PKG_AUTHORS"));
     let args = Args::parse();
 
     let source = PathBuf::from(&args.source);

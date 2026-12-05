@@ -1,5 +1,5 @@
 use clap::Parser;
-use self_extract_rs::Loader;
+use lc2self_extract::Loader;
 use std::path::PathBuf;
 
 #[derive(Parser, Debug)]
@@ -33,16 +33,14 @@ struct Args {
 }
 
 fn main() {
+    println!("{} v{} (c) 2026 by {}", env!("CARGO_PKG_NAME"), env!("CARGO_PKG_VERSION"), env!("CARGO_PKG_AUTHORS"));
     let args = Args::parse();
 
-    let resource_file = args
-        .resource
-        .map(PathBuf::from)
-        .or_else(|| std::env::current_exe().ok())
-        .or_else(|| {
-            let exe_path = std::env::current_exe().unwrap_or_default();
-            exe_path.with_extension("resource")
-        });
+    let resource_file = args.resource.map(PathBuf::from).or_else(|| {
+        std::env::current_exe()
+            .ok()
+            .map(|exe_path| exe_path.with_extension("resource"))
+    });
 
     let resource_path = match resource_file {
         Some(p) => p,

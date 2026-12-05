@@ -1,5 +1,5 @@
-use flate2::read::GzEncoder;
-use flate2::write::GzDecoder;
+use flate2::read::GzDecoder;
+use flate2::write::GzEncoder;
 use flate2::Compression;
 use serde::{Deserialize, Serialize};
 use std::fs::{self, File};
@@ -42,7 +42,7 @@ impl Packer {
         let mut entries: Vec<PathBuf> = Vec::new();
 
         for entry in walkdir::WalkDir::new(source_dir) {
-            let entry = entry?;
+            let entry = entry.map_err(|e| std::io::Error::new(std::io::ErrorKind::Other, e))?;
             if entry.file_type().is_file() {
                 entries.push(entry.path().to_path_buf());
             }
@@ -69,30 +69,27 @@ impl Packer {
     }
 
     pub fn pack(&self, source_dir: &Path, output_file: &Path) -> std::io::Result<()> {
-        let mut tar_data: Vec<u8> = Vec::new();
-        {
-            let encoder = GzEncoder::new(Vec::new(), Compression::default());
-            let mut tar_builder =
-                Builder::new(GzEncoder::new(&mut tar_data, Compression::default()));
+        let encoder = GzEncoder::new(Vec::new(), Compression::default());
+        let mut tar_builder = Builder::new(encoder);
 
-            for file_path in walkdir::WalkDir::new(source_dir)
-                .into_iter()
-                .filter_map(|e| e.ok())
-                .filter(|e| e.file_type().is_file())
-            {
-                let full_path = file_path.path();
-                let relative_path = full_path
-                    .strip_prefix(source_dir)
-                    .unwrap_or(full_path)
-                    .to_string_lossy()
-                    .replace('\\', "/");
-
-                tar_builder.append_path_with_name(full_path, &relative_path)?;
+        for entry in walkdir::WalkDir::new(source_dir) {
+            let entry = entry.map_err(|e| std::io::Error::new(std::io::ErrorKind::Other, e))?;
+            if !entry.file_type().is_file() {
+                continue;
             }
 
-            let encoder = tar_builder.into_inner()?;
-            tar_data = encoder.finish().into_inner()?;
+            let full_path = entry.path();
+            let relative_path = full_path
+                .strip_prefix(source_dir)
+                .unwrap_or(full_path)
+                .to_string_lossy()
+                .replace('\\', "/");
+
+            tar_builder.append_path_with_name(full_path, &relative_path)?;
         }
+
+        let encoder = tar_builder.into_inner()?;
+        let tar_data = encoder.finish()?;
 
         let manifest_json = serde_json::to_string(&self.manifest).unwrap();
         let manifest_bytes = manifest_json.as_bytes();
@@ -128,14 +125,20 @@ impl Loader {
         let mut buffer = Vec::new();
         file.read_to_end(&mut buffer)?;
 
-        let manifest_len =
-            u32::from_le_bytes([buffer[0], buffer[1], buffer[2], buffer[3]]) as usize;
-
-        let manifest_bytes = &buffer[4..4 + manifest_len];
+        let header = buffer.get(..4).ok_or_else(|| {
+            std::io::Error::new(std::io::ErrorKind::InvalidData, "resource header is truncated")
+        })?;
+        let manifest_len = u32::from_le_bytes(header.try_into().unwrap()) as usize;
+        let data_offset = 4usize.checked_add(manifest_len).ok_or_else(|| {
+            std::io::Error::new(std::io::ErrorKind::InvalidData, "manifest length overflows")
+        })?;
+        let manifest_bytes = buffer.get(4..data_offset).ok_or_else(|| {
+            std::io::Error::new(std::io::ErrorKind::InvalidData, "resource manifest is truncated")
+        })?;
         let manifest: ResourceManifest = serde_json::from_slice(manifest_bytes)
             .map_err(|e| std::io::Error::new(std::io::ErrorKind::InvalidData, e))?;
 
-        let data = buffer[4 + manifest_len..].to_vec();
+        let data = buffer[data_offset..].to_vec();
 
         Ok(Self { manifest, data })
     }
@@ -183,4 +186,56 @@ fn chrono_lite_now() -> String {
     use std::time::{SystemTime, UNIX_EPOCH};
     let duration = SystemTime::now().duration_since(UNIX_EPOCH).unwrap();
     format!("{}", duration.as_secs())
+}
+
+#[cfg(test)]
+mod tests {
+    use super::{Loader, Packer};
+    use std::fs;
+    use std::path::PathBuf;
+    use std::time::{SystemTime, UNIX_EPOCH};
+
+    fn test_dir(label: &str) -> PathBuf {
+        let nonce = SystemTime::now()
+            .duration_since(UNIX_EPOCH)
+            .unwrap()
+            .as_nanos();
+        std::env::temp_dir().join(format!("lc2self-extract-{label}-{nonce}"))
+    }
+
+    #[test]
+    fn packed_resource_extracts_files() {
+        let root = test_dir("roundtrip");
+        let source = root.join("source");
+        let output = root.join("resource.bin");
+        let extracted = root.join("extracted");
+        fs::create_dir_all(source.join("nested")).unwrap();
+        fs::write(source.join("nested/app.txt"), b"hello from archive").unwrap();
+
+        let mut packer = Packer::new("nested/app.txt");
+        packer.add_directory(&source).unwrap();
+        packer.pack(&source, &output).unwrap();
+
+        let loader = Loader::load(&output).unwrap();
+        assert_eq!(loader.file_count(), 1);
+        assert_eq!(loader.entry_point(), "nested/app.txt");
+        loader.extract_all(&extracted).unwrap();
+        assert_eq!(fs::read(extracted.join("nested/app.txt")).unwrap(), b"hello from archive");
+
+        fs::remove_dir_all(root).unwrap();
+    }
+
+    #[test]
+    fn truncated_resource_returns_invalid_data() {
+        let path = test_dir("truncated");
+        fs::write(&path, [1, 2, 3]).unwrap();
+
+        let error = match Loader::load(&path) {
+            Ok(_) => panic!("truncated resource unexpectedly loaded"),
+            Err(error) => error,
+        };
+        assert_eq!(error.kind(), std::io::ErrorKind::InvalidData);
+
+        fs::remove_file(path).unwrap();
+    }
 }

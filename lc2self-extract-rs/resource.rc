@@ -1,0 +1,4 @@
+arbitrary_name_here ICON "favicon.ico"
+HICON icon = LoadIconA(hInstance, "arbitrary_name_here");
+global_window_class.hIcon = icon;
+global_window_class.hIconSm = icon;
