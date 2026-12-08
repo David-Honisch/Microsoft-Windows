@@ -1,0 +1,156 @@
+# LC2 Installer 2027's safe, usable default catalog.
+#
+# It deliberately installs only checksum-pinned, app-local text/data and
+# documentation archive simulations. No network URL or executable payload is enabled by default.
+# The three launchers below resolve only named, OS-provided Windows executables;
+# they never download, bundle, or accept user-supplied executable paths.
+# They are visibly unavailable on macOS and Linux.
+
+[[launchers]]
+id = "windows-notepad"
+title = "Notepad"
+description = "Opens the Windows System32 Notepad executable. Windows only; no file is preselected."
+target = "windows-system"
+windows_system_tool = "notepad"
+args = []
+allow_user_args = false
+
+[[launchers]]
+id = "windows-calculator"
+title = "Calculator"
+description = "Opens the Windows System32 Calculator launcher (calc.exe). Windows only."
+target = "windows-system"
+windows_system_tool = "calculator"
+args = []
+allow_user_args = false
+
+[[launchers]]
+id = "windows-sample-output"
+title = "Sample output"
+description = "Writes a fixed confirmation line to the installer output panel. Windows only; no command or arguments are configurable."
+target = "windows-system"
+windows_system_tool = "sample-output"
+args = []
+allow_user_args = false
+
+[app]
+# Display name and the relative directory managed beneath the application data directory.
+name = "LC2 Installer 2027 — Sample Catalog"
+install_root = "install"
+# Resource and extraction safeguards apply to any future network/archive entries.
+max_download_bytes = 1048576
+max_extract_entries = 100
+max_extract_bytes = 1048576
+
+[window.main]
+label = "main"
+title = "LC2 Installer 2027 — Sample Catalog"
+width = 1120
+height = 760
+min_width = 900
+min_height = 620
+resizable = true
+transparent = false
+frame = true
+visible = true
+
+[ui]
+# Valid themes are interpreted by the frontend; this bundled catalog uses dark.
+theme = "dark"
+show_process_output = true
+# Each entry is a managed relative root available in the Files view.
+explorer_roots = ["install", "logs"]
+# Reserved for a local app-bundled asset; an empty value disables it.
+background_image = ""
+# Keep the bundled UI by default. Set true only to load this folder's reviewed
+# index.html and its confined static assets through the project-ui scheme.
+load_project_ui = false
+
+[network]
+# The bundled catalog makes no requests. Add only trusted HTTPS origins when adding sources.
+allowed_origins = []
+connect_timeout_seconds = 20
+request_timeout_seconds = 60
+max_redirects = 0
+
+# Bundled artifacts work on every supported platform without a platform source.
+# `sources = []` explicitly records that no network source is configured.
+
+# The following archive samples never use the network. They copy a declared,
+# app-local ZIP into a staging area, verify its real SHA-256 digest, then use
+# the same bounded, traversal-safe extraction path as a remote download.
+# `auto_install` is explicit per entry; only guided-workspace installs on startup.
+
+[[artifacts]]
+id = "guided-workspace"
+description = "Automatically stages, verifies, and extracts a harmless local ZIP at startup. Browse the extracted workspace in Files > Managed: install."
+title = "Guided workspace (automatic ZIP extraction)"
+version = "1.0.0"
+destination = "examples/guided-workspace"
+archive = "zip"
+strip_components = 1
+sha256 = "61161b0145f084aaad2f152575c8462326319adbc1ca622d199cdcd522440050"
+simulated_asset = "sample-assets/simulated/guided-workspace.zip"
+auto_install = true
+sources = []
+
+[[artifacts]]
+id = "manual-reference"
+description = "Select Download & Install to stage, checksum-verify, and extract this harmless local ZIP on demand."
+title = "Manual reference (on-demand ZIP extraction)"
+version = "1.0.0"
+destination = "examples/manual-reference"
+archive = "zip"
+strip_components = 1
+sha256 = "e2c093d34081717e00a1f3c06df6fe587d9d9078d6eb6c06177388c0419aedb8"
+simulated_asset = "sample-assets/simulated/manual-reference.zip"
+auto_install = false
+sources = []
+
+[[artifacts]]
+id = "welcome"
+description = "A checksum-verified inert text file installed on demand to demonstrate a direct local payload."
+title = "Welcome note"
+version = "1.0.0"
+destination = "samples/welcome.txt"
+archive = "none"
+strip_components = 0
+sha256 = "56391246930e9e3bfccd091caeefcd8a98d4efe5c012fbac1524fb5c802f95eb"
+bundled_asset = "sample-assets/README.txt"
+sources = []
+
+[[artifacts]]
+id = "workspace-notes"
+description = "A checksum-verified inert workspace note installed on demand as a direct local payload."
+title = "Workspace notes"
+version = "1.0.0"
+destination = "samples/workspace-notes.txt"
+archive = "none"
+strip_components = 0
+sha256 = "df2ce2d47b855a5f4bba440ef528e44c015b4aa58acb9f2fcdbcf60034de9281"
+bundled_asset = "sample-assets/workspace-notes.txt"
+sources = []
+
+[[artifacts]]
+id = "inventory"
+description = "A checksum-verified CSV installed on demand to demonstrate a direct local data payload."
+title = "Inventory data"
+version = "1.0.0"
+destination = "samples/inventory.csv"
+archive = "none"
+strip_components = 0
+sha256 = "62a548636e5b41960045f6771f3191bfcef8eabc37f5d42c0c3a11429c1ac7a2"
+bundled_asset = "sample-assets/inventory.csv"
+sources = []
+
+[[artifacts]]
+id = "sample-settings"
+description = "A checksum-verified JSON installed on demand to demonstrate a direct local settings payload."
+title = "Settings"
+version = "1.0.0"
+destination = "samples/settings-example.json"
+archive = "none"
+strip_components = 0
+sha256 = "1cc0b9639079261fb71e57fc5f8ce3363fbce9d8ac6ba6ee369e811f4fb9ddc1"
+bundled_asset = "sample-assets/settings-example.json"
+sources = []
