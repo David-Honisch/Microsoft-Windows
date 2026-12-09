@@ -53,14 +53,17 @@ https://github.com/David-Honisch/Microsoft-Windows/tree/master/docs
 
 ## Latest Projects:
 
+- https://github.com/David-Honisch/Microsoft-Windows/tree/master/lc2stream-sha256-cli
+- https://github.com/David-Honisch/Microsoft-Windows/tree/master/lc2install2027
+
+
+### more Projects:
+
 - https://github.com/David-Honisch/Microsoft-Windows/tree/master/lc2mcp_relay - web llm and mcp server connector and inspector
 - https://github.com/David-Honisch/Microsoft-Windows/tree/master/lc2commander - My new simple File Explorer forking norton commander ui
 - https://github.com/David-Honisch/Microsoft-Windows/tree/master/lc-installer
 - https://github.com/David-Honisch/Microsoft-Windows/tree/master/lc2sqliteeditor
 - https://github.com/David-Honisch/Microsoft-Windows/tree/master/lc2relay-mcp-studio
-
-### more Projects:
-
 - https://github.com/David-Honisch/Microsoft-Windows/tree/master/lc2text_replacer
 - https://github.com/David-Honisch/Microsoft-Windows/tree/master/lc2sitecloner
 - https://github.com/David-Honisch/Microsoft-Windows/tree/master/lc2jar_runner

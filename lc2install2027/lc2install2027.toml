@@ -34,9 +34,11 @@ args = []
 allow_user_args = false
 
 [app]
-# Display name and the relative directory managed beneath the application data directory.
+# Display name and the relative download/install output folder.
+# When true, this folder is created beside the executable; false uses Tauri AppData.
 name = "LC2Installer 2027 — Catalog"
 install_root = "install"
+is_not_appdata = true
 # Resource and extraction safeguards apply to any future network/archive entries.
 max_download_bytes = 9999999999999
 max_extract_entries = 1000000
@@ -60,8 +62,7 @@ visible = true
 theme = "dark"
 show_process_output = true
 # Each entry is a managed relative root available in the Files view.
-#explorer_roots = [".\\","install", "logs"]
-explorer_roots = []
+explorer_roots = ["install", "logs"]
 # Reserved for a local app-bundled asset; an empty value disables it.
 background_image = ""
 # Keep the bundled UI by default. Set true only to load this folder's reviewed
@@ -84,6 +85,22 @@ max_redirects = 2
 # app-local ZIP into a staging area, verify its real SHA-256 digest, then use
 # the same bounded, traversal-safe extraction path as a remote download.
 # `auto_install` is explicit per entry; only guided-workspace installs on startup.
+
+[[artifacts]]
+id = "lc2mediaviewer"
+title = "lc2mediaviewer"
+description = "lc2mediaviewer - My brandnew media viewer"
+version = "1.0.0"
+destination = ".\\lc2mediaviewer.exe"
+archive = "none"
+strip_components = 0
+sha256 = "6d7d1660e1e0e67da91378181092b6ef1b00ccc59b467f000fd31865b6f1914a"
+auto_install = false
+
+[[artifacts.sources]]
+platform = "windows-x86_64"
+url = "https://github.com/David-Honisch/Microsoft-Windows/raw/refs/heads/master/lc2media-viewer/lc2media-viewer.exe"
+file_name = "lc2media-viewer.exe"
 
 [[artifacts]]
 id = "guided-workspace"
@@ -111,68 +128,3 @@ sha256 = "e2c093d34081717e00a1f3c06df6fe587d9d9078d6eb6c06177388c0419aedb8"
 simulated_asset = "sample-assets/simulated/manual-reference.zip"
 auto_install = false
 sources = []
-
-[[artifacts]]
-id = "welcome"
-description = "A checksum-verified inert text file installed on demand to demonstrate a direct local payload."
-title = "Welcome note"
-version = "1.0.0"
-destination = "samples/welcome.txt"
-archive = "none"
-strip_components = 0
-sha256 = "56391246930e9e3bfccd091caeefcd8a98d4efe5c012fbac1524fb5c802f95eb"
-bundled_asset = "sample-assets/README.txt"
-sources = []
-
-
-[[artifacts]]
-id = "workspace-notes"
-description = "A checksum-verified inert workspace note installed on demand as a direct local payload."
-title = "Workspace notes"
-version = "1.0.0"
-destination = "samples/workspace-notes.txt"
-archive = "none"
-strip_components = 0
-sha256 = "df2ce2d47b855a5f4bba440ef528e44c015b4aa58acb9f2fcdbcf60034de9281"
-bundled_asset = "sample-assets/workspace-notes.txt"
-sources = []
-
-[[artifacts]]
-id = "inventory"
-description = "A checksum-verified CSV installed on demand to demonstrate a direct local data payload."
-title = "Inventory data"
-version = "1.0.0"
-destination = "samples/inventory.csv"
-archive = "none"
-strip_components = 0
-sha256 = "62a548636e5b41960045f6771f3191bfcef8eabc37f5d42c0c3a11429c1ac7a2"
-bundled_asset = "sample-assets/inventory.csv"
-sources = []
-
-[[artifacts]]
-id = "settings"
-description = "A checksum-verified JSON installed on demand to demonstrate a direct local settings payload."
-title = "Settings"
-version = "1.0.0"
-destination = "samples/settings-example.json"
-archive = "none"
-strip_components = 0
-sha256 = "1cc0b9639079261fb71e57fc5f8ce3363fbce9d8ac6ba6ee369e811f4fb9ddc1"
-bundled_asset = "sample-assets/settings-example.json"
-sources = []
-
-[[artifacts]]
-id = "lc2mediaviewer"
-title = "lc2mediaviewer"
-description = "lc2mediaviewer - My brandnew media viewer"
-version = "1.0.0"
-destination = ".\\lc2mediaviewer.exe"
-archive = "none"
-strip_components = 0
-sha256 = "6d7d1660e1e0e67da91378181092b6ef1b00ccc59b467f000fd31865b6f1914a"
-auto_install = false
-
-[[artifacts.sources]]
-platform = "windows-x86_64"
-url = "https://github.com/David-Honisch/Microsoft-Windows/raw/refs/heads/master/lc2media-viewer/lc2media-viewer.exe"
-file_name = "lc2media-viewer.exe"
