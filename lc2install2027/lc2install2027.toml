@@ -26,7 +26,7 @@ allow_user_args = false
 
 [[launchers]]
 id = "windows-sample-output"
-title = "Sample output"
+title = "output"
 description = "Writes a fixed confirmation line to the installer output panel. Windows only; no command or arguments are configurable."
 target = "windows-system"
 windows_system_tool = "sample-output"
@@ -35,12 +35,13 @@ allow_user_args = false
 
 [app]
 # Display name and the relative directory managed beneath the application data directory.
-name = "LC2 Installer 2027 — Sample Catalog"
+name = "LC2Installer 2027 — Catalog"
 install_root = "install"
 # Resource and extraction safeguards apply to any future network/archive entries.
-max_download_bytes = 1048576
-max_extract_entries = 100
-max_extract_bytes = 1048576
+max_download_bytes = 9999999999999
+max_extract_entries = 1000000
+#max_extract_bytes = 1048576
+max_extract_bytes = 9999999999999
 
 [window.main]
 label = "main"
@@ -50,7 +51,7 @@ height = 760
 min_width = 900
 min_height = 620
 resizable = true
-transparent = false
+transparent = true
 frame = true
 visible = true
 
@@ -59,19 +60,22 @@ visible = true
 theme = "dark"
 show_process_output = true
 # Each entry is a managed relative root available in the Files view.
-explorer_roots = ["install", "logs"]
+#explorer_roots = [".\\","install", "logs"]
+explorer_roots = []
 # Reserved for a local app-bundled asset; an empty value disables it.
 background_image = ""
 # Keep the bundled UI by default. Set true only to load this folder's reviewed
 # index.html and its confined static assets through the project-ui scheme.
-load_project_ui = false
+load_project_ui = true
 
 [network]
 # The bundled catalog makes no requests. Add only trusted HTTPS origins when adding sources.
-allowed_origins = []
+allowed_origins = ["https://github.com","https://raw.githubusercontent.com","https://www.letztechance.org"]
+allowed_source_urls = ["https://github.com/David-Honisch/Microsoft-Windows/raw/refs/heads/master/lc2media-viewer/lc2media-viewer.exe","https://raw.githubusercontent.com/David-Honisch/Microsoft-Windows/refs/heads/master/lc2media-viewer/lc2media-viewer.exe"]
+allowed_redirect_urls = ["https://github.com/David-Honisch/Microsoft-Windows/raw/refs/heads/master/lc2media-viewer/lc2media-viewer.exe","https://raw.githubusercontent.com/David-Honisch/Microsoft-Windows/refs/heads/master/lc2media-viewer/lc2media-viewer.exe"]
 connect_timeout_seconds = 20
 request_timeout_seconds = 60
-max_redirects = 0
+max_redirects = 2
 
 # Bundled artifacts work on every supported platform without a platform source.
 # `sources = []` explicitly records that no network source is configured.
@@ -93,6 +97,7 @@ sha256 = "61161b0145f084aaad2f152575c8462326319adbc1ca622d199cdcd522440050"
 simulated_asset = "sample-assets/simulated/guided-workspace.zip"
 auto_install = true
 sources = []
+
 
 [[artifacts]]
 id = "manual-reference"
@@ -119,6 +124,7 @@ sha256 = "56391246930e9e3bfccd091caeefcd8a98d4efe5c012fbac1524fb5c802f95eb"
 bundled_asset = "sample-assets/README.txt"
 sources = []
 
+
 [[artifacts]]
 id = "workspace-notes"
 description = "A checksum-verified inert workspace note installed on demand as a direct local payload."
@@ -144,7 +150,7 @@ bundled_asset = "sample-assets/inventory.csv"
 sources = []
 
 [[artifacts]]
-id = "sample-settings"
+id = "settings"
 description = "A checksum-verified JSON installed on demand to demonstrate a direct local settings payload."
 title = "Settings"
 version = "1.0.0"
@@ -154,3 +160,19 @@ strip_components = 0
 sha256 = "1cc0b9639079261fb71e57fc5f8ce3363fbce9d8ac6ba6ee369e811f4fb9ddc1"
 bundled_asset = "sample-assets/settings-example.json"
 sources = []
+
+[[artifacts]]
+id = "lc2mediaviewer"
+title = "lc2mediaviewer"
+description = "lc2mediaviewer - My brandnew media viewer"
+version = "1.0.0"
+destination = ".\\lc2mediaviewer.exe"
+archive = "none"
+strip_components = 0
+sha256 = "6d7d1660e1e0e67da91378181092b6ef1b00ccc59b467f000fd31865b6f1914a"
+auto_install = false
+
+[[artifacts.sources]]
+platform = "windows-x86_64"
+url = "https://github.com/David-Honisch/Microsoft-Windows/raw/refs/heads/master/lc2media-viewer/lc2media-viewer.exe"
+file_name = "lc2media-viewer.exe"
