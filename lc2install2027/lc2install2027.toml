@@ -25,7 +25,7 @@ args = []
 allow_user_args = false
 
 [[launchers]]
-id = "windows-sample-output"
+id = "windows-output"
 title = "output"
 description = "Writes a fixed confirmation line to the installer output panel. Windows only; no command or arguments are configurable."
 target = "windows-system"
@@ -37,7 +37,8 @@ allow_user_args = false
 # Display name and the relative download/install output folder.
 # When true, this folder is created beside the executable; false uses Tauri AppData.
 name = "LC2Installer 2027 — Catalog"
-install_root = "install"
+#install_root = "install"
+install_root = ".\\"
 is_not_appdata = true
 # Resource and extraction safeguards apply to any future network/archive entries.
 max_download_bytes = 9999999999999
@@ -62,7 +63,7 @@ visible = true
 theme = "dark"
 show_process_output = true
 # Each entry is a managed relative root available in the Files view.
-explorer_roots = ["install", "logs"]
+explorer_roots = ["config","install", "logs"]
 # Reserved for a local app-bundled asset; an empty value disables it.
 background_image = ""
 # Keep the bundled UI by default. Set true only to load this folder's reviewed
@@ -72,8 +73,8 @@ load_project_ui = true
 [network]
 # The bundled catalog makes no requests. Add only trusted HTTPS origins when adding sources.
 allowed_origins = ["https://github.com","https://raw.githubusercontent.com","https://www.letztechance.org"]
-allowed_source_urls = ["https://github.com/David-Honisch/Microsoft-Windows/raw/refs/heads/master/lc2media-viewer/lc2media-viewer.exe","https://raw.githubusercontent.com/David-Honisch/Microsoft-Windows/refs/heads/master/lc2media-viewer/lc2media-viewer.exe"]
-allowed_redirect_urls = ["https://github.com/David-Honisch/Microsoft-Windows/raw/refs/heads/master/lc2media-viewer/lc2media-viewer.exe","https://raw.githubusercontent.com/David-Honisch/Microsoft-Windows/refs/heads/master/lc2media-viewer/lc2media-viewer.exe"]
+allowed_source_urls = ["https://github.com/David-Honisch/Microsoft-Windows/raw/refs/heads/master/lc2media-viewer/lc2media-viewer.exe","https://raw.githubusercontent.com/David-Honisch/Microsoft-Windows/refs/heads/master/lc2media-viewer/lc2media-viewer.exe", "https://github.com/David-Honisch/Microsoft-Windows/raw/refs/heads/master/LC2Navigator2027/release-builds/app.zip", "https://github.com/David-Honisch/Microsoft-Windows/raw/refs/heads/master/LC2Navigator2027/release-builds/gui.zip", "https://github.com/David-Honisch/Microsoft-Windows/raw/refs/heads/master/LC2Navigator2027/release-builds/exe.zip"]
+allowed_redirect_urls = ["https://github.com/David-Honisch/Microsoft-Windows/raw/refs/heads/master/lc2media-viewer/lc2media-viewer.exe","https://raw.githubusercontent.com/David-Honisch/Microsoft-Windows/refs/heads/master/lc2media-viewer/lc2media-viewer.exe", "https://raw.githubusercontent.com/David-Honisch/Microsoft-Windows/refs/heads/master/LC2Navigator2027/release-builds/app.zip", "https://raw.githubusercontent.com/David-Honisch/Microsoft-Windows/refs/heads/master/LC2Navigator2027/release-builds/gui.zip", "https://raw.githubusercontent.com/David-Honisch/Microsoft-Windows/refs/heads/master/LC2Navigator2027/release-builds/exe.zip"]
 connect_timeout_seconds = 20
 request_timeout_seconds = 60
 max_redirects = 2
@@ -85,6 +86,57 @@ max_redirects = 2
 # app-local ZIP into a staging area, verify its real SHA-256 digest, then use
 # the same bounded, traversal-safe extraction path as a remote download.
 # `auto_install` is explicit per entry; only guided-workspace installs on startup.
+
+
+
+[[artifacts]]
+id = "lc2navigator2027exe"
+title = "LC2Navigator2027 executable"
+description = "Downloads a checksum-pinned LC2 Navigator 2027 ZIP and safely extracts its resources directory. This archive contains Electron executable only (lc2navigator2027.exe), not a platform launcher, so no Run action is configured."
+version = "master"
+destination = "tools/lc2navigator2027"
+archive = "zip"
+strip_components = 0
+sha256 = "92dfc0f1082275b600b7007065484a1823869b17540ee57811ec7a97e293d0d6"
+auto_install = false
+
+[[artifacts.sources]]
+platform = "windows-x86_64"
+url = "https://github.com/David-Honisch/Microsoft-Windows/raw/refs/heads/master/LC2Navigator2027/release-builds/exe.zip"
+file_name = "exe.zip"
+
+[[artifacts]]
+id = "lc2navigator2027app"
+title = "LC2Navigator2027 application resources"
+description = "Downloads a checksum-pinned LC2 Navigator 2027 ZIP and safely extracts its resources directory. This archive contains Electron app resources only (resources/app.asar), not a platform launcher, so no Run action is configured."
+version = "master"
+destination = "tools/lc2navigator2027"
+archive = "zip"
+strip_components = 0
+sha256 = "f54651be3f9bc3f9a01e88e58029e6a41df693b05652c6a4e6339e03bf0eec5e"
+auto_install = false
+
+[[artifacts.sources]]
+platform = "windows-x86_64"
+url = "https://github.com/David-Honisch/Microsoft-Windows/raw/refs/heads/master/LC2Navigator2027/release-builds/app.zip"
+file_name = "app.zip"
+
+[[artifacts]]
+id = "lc2navigator2027gui"
+title = "LC2Navigator2027 UI"
+description = "Downloads the application."
+version = "master"
+destination = "tools/lc2navigator2027"
+archive = "zip"
+strip_components = 0
+sha256 = "83b2ce8d8517abe6f9342bbed9b2cb0bd29f6a55fe9c0009abc59a79f1a9771e"
+auto_install = false
+
+[[artifacts.sources]]
+platform = "windows-x86_64"
+url = "https://github.com/David-Honisch/Microsoft-Windows/raw/refs/heads/master/LC2Navigator2027/release-builds/gui.zip"
+file_name = "gui.zip"
+
 
 [[artifacts]]
 id = "lc2mediaviewer"
@@ -127,4 +179,53 @@ strip_components = 1
 sha256 = "e2c093d34081717e00a1f3c06df6fe587d9d9078d6eb6c06177388c0419aedb8"
 simulated_asset = "sample-assets/simulated/manual-reference.zip"
 auto_install = false
+sources = []
+
+[[artifacts]]
+id = "welcome"
+description = "A checksum-verified inert text file installed on demand to demonstrate a direct local payload."
+title = "Welcome note"
+version = "1.0.0"
+destination = "samples/welcome.txt"
+archive = "none"
+strip_components = 0
+sha256 = "56391246930e9e3bfccd091caeefcd8a98d4efe5c012fbac1524fb5c802f95eb"
+bundled_asset = "sample-assets/README.txt"
+sources = []
+
+
+[[artifacts]]
+id = "workspace-notes"
+description = "A checksum-verified inert workspace note installed on demand as a direct local payload."
+title = "Workspace notes"
+version = "1.0.0"
+destination = "samples/workspace-notes.txt"
+archive = "none"
+strip_components = 0
+sha256 = "df2ce2d47b855a5f4bba440ef528e44c015b4aa58acb9f2fcdbcf60034de9281"
+bundled_asset = "sample-assets/workspace-notes.txt"
+sources = []
+
+[[artifacts]]
+id = "inventory"
+description = "A checksum-verified CSV installed on demand to demonstrate a direct local data payload."
+title = "Inventory data"
+version = "1.0.0"
+destination = "samples/inventory.csv"
+archive = "none"
+strip_components = 0
+sha256 = "62a548636e5b41960045f6771f3191bfcef8eabc37f5d42c0c3a11429c1ac7a2"
+bundled_asset = "sample-assets/inventory.csv"
+sources = []
+
+[[artifacts]]
+id = "settings"
+description = "A checksum-verified JSON installed on demand to demonstrate a direct local settings payload."
+title = "Settings"
+version = "1.0.0"
+destination = "samples/settings-example.json"
+archive = "none"
+strip_components = 0
+sha256 = "1cc0b9639079261fb71e57fc5f8ce3363fbce9d8ac6ba6ee369e811f4fb9ddc1"
+bundled_asset = "sample-assets/settings-example.json"
 sources = []
