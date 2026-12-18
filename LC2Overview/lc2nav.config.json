@@ -209,64 +209,24 @@
       "file_name": "lc2extract.exe"
     },
     {
-      "id": "lc2mcp_relay",
-      "url": "https://github.com/David-Honisch/Microsoft-Windows/raw/refs/heads/master/lc2mcp_relay/lc2mcp_relay.exe",
-      "file_name": "lc2mcp_relay.exe"
+      "id": "LC2Overview.part1.rar",
+      "url": "https://github.com/David-Honisch/Microsoft-Windows/raw/refs/heads/master/LC2Overview/LC2Overview.part1.rar",
+      "file_name": "LC2Overview.part1.rar"
     },
     {
-      "id": "mcp_profiles.json",
-      "url": "https://github.com/David-Honisch/Microsoft-Windows/raw/refs/heads/master/lc2mcp_relay/mcp_profiles.json",
-      "file_name": "mcp_profiles.json"
+      "id": "LC2Overview.part2.rar",
+      "url": "https://github.com/David-Honisch/Microsoft-Windows/raw/refs/heads/master/LC2Overview/LC2Overview.part2.rar",
+      "file_name": "LC2Overview.part2.rar"
     },
     {
-      "id": "lc2self-extract-packer.exe",
-      "url": "https://github.com/David-Honisch/Microsoft-Windows/raw/refs/heads/master/lc2self-extract-rs/bin/lc2self-extract-packer.exe",
-      "file_name": "lc2self-extract-packer.exe"
+      "id": "app.zip",
+      "url": "https://github.com/David-Honisch/Microsoft-Windows/raw/refs/heads/master/LC2Overview/app.zip",
+      "file_name": "app.zip"
     },
     {
-      "id": "lc2self-extract-app.exe",
-      "url": "https://github.com/David-Honisch/Microsoft-Windows/raw/refs/heads/master/lc2self-extract-rs/bin/lc2self-extract-app.exe",
-      "file_name": "lc2self-extract-app.exe"
-    },
-    {
-      "id": "lc2sqliteeditor",
-      "url": "https://github.com/David-Honisch/Microsoft-Windows/raw/refs/heads/master/lc2sqliteeditor/lc2sqliteeditor.exe",
-      "file_name": "lc2sqliteeditor.exe"
-    },
-    {
-      "id": "backend.exe",
-      "url": "https://github.com/David-Honisch/Microsoft-Windows/raw/refs/heads/master/lc2opencalendar/dist/backend.exe",
-      "file_name": "backend.exe"
-    },
-    {
-      "id": "backend.config.json",
-      "url": "https://github.com/David-Honisch/Microsoft-Windows/raw/refs/heads/master/lc2opencalendar/dist/backend.config.json",
-      "file_name": "backend.config.json"
-    },
-    {
-      "id": "lc2media-viewer.exe",
-      "url": "https://github.com/David-Honisch/Microsoft-Windows/raw/refs/heads/master/lc2media-viewer/lc2media-viewer.exe",
-      "file_name": "lc2media-viewer.exe"
-    },
-    {
-      "id": "run.backend.bat",
-      "url": "https://github.com/David-Honisch/Microsoft-Windows/raw/refs/heads/master/lc2opencalendar/dist/run.backend.bat",
-      "file_name": "run.backend.bat"
-    },
-    {
-      "id": "desktop.part1.rar",
-      "url": "https://github.com/David-Honisch/Microsoft-Windows/raw/refs/heads/master/lc2opencalendar/dist/desktop.part1.rar",
-      "file_name": "desktop.part1.rar"
-    },
-    {
-      "id": "desktop.part2.rar",
-      "url": "https://github.com/David-Honisch/Microsoft-Windows/raw/refs/heads/master/lc2opencalendar/dist/desktop.part2.rar",
-      "file_name": "desktop.part2.rar"
-    },
-    {
-      "id": "desktop.part3.rar",
-      "url": "https://github.com/David-Honisch/Microsoft-Windows/raw/refs/heads/master/lc2opencalendar/dist/desktop.part3.rar",
-      "file_name": "desktop.part3.rar"
+      "id": "res.zip",
+      "url": "https://github.com/David-Honisch/Microsoft-Windows/raw/refs/heads/master/LC2Overview/res.zip",
+      "file_name": "res.zip"
     }
   ]
 }
