@@ -48,7 +48,7 @@ max_extract_bytes = 9999999999999
 
 [window.main]
 label = "main"
-title = "LC2 Installer 2027 — Sample Catalog"
+title = "LC2 Installer 2027 — Catalog"
 width = 1120
 height = 760
 min_width = 900
@@ -73,8 +73,8 @@ load_project_ui = true
 [network]
 # The bundled catalog makes no requests. Add only trusted HTTPS origins when adding sources.
 allowed_origins = ["https://github.com","https://raw.githubusercontent.com","https://www.letztechance.org"]
-allowed_source_urls = ["https://github.com/David-Honisch/Microsoft-Windows/raw/refs/heads/master/lc2media-viewer/lc2media-viewer.exe","https://raw.githubusercontent.com/David-Honisch/Microsoft-Windows/refs/heads/master/lc2media-viewer/lc2media-viewer.exe", "https://github.com/David-Honisch/Microsoft-Windows/raw/refs/heads/master/LC2Navigator2027/release-builds/app.zip", "https://github.com/David-Honisch/Microsoft-Windows/raw/refs/heads/master/LC2Navigator2027/release-builds/gui.zip", "https://github.com/David-Honisch/Microsoft-Windows/raw/refs/heads/master/LC2Navigator2027/release-builds/exe.zip"]
-allowed_redirect_urls = ["https://github.com/David-Honisch/Microsoft-Windows/raw/refs/heads/master/lc2media-viewer/lc2media-viewer.exe","https://raw.githubusercontent.com/David-Honisch/Microsoft-Windows/refs/heads/master/lc2media-viewer/lc2media-viewer.exe", "https://raw.githubusercontent.com/David-Honisch/Microsoft-Windows/refs/heads/master/LC2Navigator2027/release-builds/app.zip", "https://raw.githubusercontent.com/David-Honisch/Microsoft-Windows/refs/heads/master/LC2Navigator2027/release-builds/gui.zip", "https://raw.githubusercontent.com/David-Honisch/Microsoft-Windows/refs/heads/master/LC2Navigator2027/release-builds/exe.zip"]
+allowed_source_urls = ["https://github.com/David-Honisch/Microsoft-Windows/raw/refs/heads/master/lc2media-viewer/lc2media-viewer.exe","https://raw.githubusercontent.com/David-Honisch/Microsoft-Windows/refs/heads/master/lc2media-viewer/lc2media-viewer.exe", "https://github.com/David-Honisch/Microsoft-Windows/raw/refs/heads/master/LC2Navigator2027/release-builds/app.zip", "https://github.com/David-Honisch/Microsoft-Windows/raw/refs/heads/master/LC2Navigator2027/release-builds/gui.zip", "https://github.com/David-Honisch/Microsoft-Windows/raw/refs/heads/master/LC2Navigator2027/release-builds/exe.zip","https://github.com/David-Honisch/Microsoft-Windows/raw/refs/heads/master/lc2stream-sha256-cli/lc2stream-sha256-cli.exe"]
+allowed_redirect_urls = ["https://github.com/David-Honisch/Microsoft-Windows/raw/refs/heads/master/lc2media-viewer/lc2media-viewer.exe","https://raw.githubusercontent.com/David-Honisch/Microsoft-Windows/refs/heads/master/lc2media-viewer/lc2media-viewer.exe", "https://raw.githubusercontent.com/David-Honisch/Microsoft-Windows/refs/heads/master/LC2Navigator2027/release-builds/app.zip", "https://raw.githubusercontent.com/David-Honisch/Microsoft-Windows/refs/heads/master/LC2Navigator2027/release-builds/gui.zip", "https://raw.githubusercontent.com/David-Honisch/Microsoft-Windows/refs/heads/master/LC2Navigator2027/release-builds/exe.zip","https://raw.githubusercontent.com/David-Honisch/Microsoft-Windows/refs/heads/master/lc2stream-sha256-cli/lc2stream-sha256-cli.exe"]
 connect_timeout_seconds = 20
 request_timeout_seconds = 60
 max_redirects = 2
@@ -97,7 +97,7 @@ version = "master"
 destination = "tools/lc2navigator2027"
 archive = "zip"
 strip_components = 0
-sha256 = "92dfc0f1082275b600b7007065484a1823869b17540ee57811ec7a97e293d0d6"
+sha256 = "a8f2992dfad63bd367e20bc92d70c6e11ab29fde481a9e4da38589da70429c2b"
 auto_install = false
 
 [[artifacts.sources]]
@@ -129,7 +129,7 @@ version = "master"
 destination = "tools/lc2navigator2027"
 archive = "zip"
 strip_components = 0
-sha256 = "83b2ce8d8517abe6f9342bbed9b2cb0bd29f6a55fe9c0009abc59a79f1a9771e"
+sha256 = "c98b081721107cc10960f39f38724331bcb4a3174e83da19f3909f32ad1c872a"
 auto_install = false
 
 [[artifacts.sources]]
@@ -137,6 +137,23 @@ platform = "windows-x86_64"
 url = "https://github.com/David-Honisch/Microsoft-Windows/raw/refs/heads/master/LC2Navigator2027/release-builds/gui.zip"
 file_name = "gui.zip"
 
+#
+[[artifacts]]
+id = "lc2stream-sha256-cli"
+title = "lc2stream-sha256-cli"
+description = "lc2stream-sha256-cli.exe - Download the application."
+version = "master"
+destination = ".\\lc2stream-sha256-cli.exe"
+archive = "none"
+strip_components = 0
+sha256 = "972028a680bccc11b3a3ccf49f52e33ea9af99bce642d0d821eb36f31421742f"
+auto_install = true
+
+[[artifacts.sources]]
+platform = "windows-x86_64"
+url = "https://github.com/David-Honisch/Microsoft-Windows/raw/refs/heads/master/lc2stream-sha256-cli/lc2stream-sha256-cli.exe"
+file_name = "lc2stream-sha256-cli.exe"
+#
 
 [[artifacts]]
 id = "lc2mediaviewer"
