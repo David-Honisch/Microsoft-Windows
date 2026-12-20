@@ -1,0 +1,12 @@
+{
+  "key": "maven",
+  "name": "Apache Maven",
+  "kind": "applications",
+  "template": "web",
+  "version": "1.9.8.0",
+  "description": "Maven - Download Maven build tool",
+  "entry": "index.html",
+  "install_target": "app",
+  "generator": "LC2OverView Generator",
+  "generated_at": "2026-12-20T09:49:18.072Z"
+}
