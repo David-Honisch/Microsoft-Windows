@@ -3,7 +3,7 @@
   "name": "LC2RotatingTorproxy.zip",
   "kind": "tools",
   "template": "web",
-  "version": "1.0.2",
+  "version": "1.0.3",
   "description": "LC2 LC2RotatingTorproxy.zip downloaden und entpacken.",
   "entry": "index.html",
   "install_target": "app",
