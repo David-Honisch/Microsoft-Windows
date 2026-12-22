@@ -1,10 +1,10 @@
 {
-  "key": "lc2-container",
-  "name": "LC2 Container",
+  "key": "lc2containerservice.zip",
+  "name": "lc2containerservice.zip",
   "kind": "tools",
   "template": "web",
   "version": "1.0.1",
-  "description": "Docker Container downloaden und entpacken.",
+  "description": "LC2 lc2containerservice.zip downloaden und entpacken.",
   "entry": "index.html",
   "install_target": "app",
   "generator": "LC2OverView Generator",

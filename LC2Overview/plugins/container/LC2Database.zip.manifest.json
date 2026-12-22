@@ -1,0 +1,12 @@
+{
+  "key": "LC2Database.zip",
+  "name": "LC2Database.zip",
+  "kind": "tools",
+  "template": "web",
+  "version": "1.0.1",
+  "description": "LC2 LC2Database.zip downloaden und entpacken.",
+  "entry": "index.html",
+  "install_target": "app",
+  "generator": "LC2OverView Generator",
+  "generated_at": "2026-12-19T19:41:07.010Z"
+}
