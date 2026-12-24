@@ -3,7 +3,7 @@
   "name": "LC2CRC32",
   "kind": "tools",
   "template": "web",
-  "version": "1.0.1",
+  "version": "1.0.2",
   "description": "LC2 LC2CRC32 downloaden und entpacken.",
   "entry": "index.html",
   "install_target": "app",

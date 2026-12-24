@@ -3,7 +3,7 @@
   "name": "sqlite",
   "kind": "tools",
   "template": "web",
-  "version": "1.0.1",
+  "version": "1.0.2",
   "description": "sqlite 2 downloaden und entpacken.",
   "entry": "index.html",
   "install_target": "app",
