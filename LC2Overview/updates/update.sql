@@ -1,3 +1,17 @@
+SELECT '<h1>SQL SCRIPT IS RUNNING</h1>';
+SELECT '<h5>Init sql script v.0.0.1</h5>';
+--DELETE FROM importscripts;
+-- SELECT '<h5>INSERT import script</h5>';
+-- SELECT '<h4>SET CLEAR</h4>';
+-- INSERT OR REPLACE INTO applications VALUES(1,'sqlite','SQLite3','SQLite3','Anwendungen','archive','▣','1.0.0','1.0.1','1.0.1','','','','https://github.com/David-Honisch/Microsoft-Windows/raw/refs/heads/master/LC2Overview/updates/SQLite.zip','https://github.com/David-Honisch/Microsoft-Windows/raw/refs/heads/master/LC2Overview/updates/SQLite.json','archives/lc2-demo-app-1.0.0.zip','index.html','app','D:\tools\LETZTECHANCE.ORG\lc2overview\runtime\apps\sqlite','',0,1,'{"template":"web","generated":true,"projectDir":"generated/lc2-demo-app","archive":"lc2-demo-app-1.0.0.zip"}','2026-12-23T07:40:33.865Z','2026-12-23T07:40:34.640Z','2026-12-19T19:41:06.988Z','2026-12-23T07:40:34.640Z');
+-- INSERT OR REPLACE INTO applications VALUES(3,'sqlite3','SQLite3','SQLite3','Anwendungen','archive','▣','1.0.0','1.0.1','1.0.1','','','','https://github.com/David-Honisch/Microsoft-Windows/raw/refs/heads/master/LC2Overview/updates/SQLite.zip','https://github.com/David-Honisch/Microsoft-Windows/raw/refs/heads/master/LC2Overview/updates/SQLite.json','archives/lc2-demo-app-1.0.0.zip','index.html','app','D:\tools\LETZTECHANCE.ORG\lc2overview\runtime\apps\sqlite','',0,1,'{"template":"web","generated":true,"projectDir":"generated/lc2-demo-app","archive":"lc2-demo-app-1.0.0.zip"}','2026-12-23T07:40:33.865Z','2026-12-23T07:40:34.640Z','2026-12-19T19:41:06.988Z','2026-12-23T07:40:34.640Z');
+-- SELECT '<h5>INSERT SQL DONE v.0.001</h5>';
+SELECT '<h4>'||(SELECT COUNT(*) FROM applications)||' applications count...</h4>';
+SELECT '<h4>'||(SELECT COUNT(*) FROM services)||' services count...</h4>';
+SELECT '<h4>'||(SELECT COUNT(*) FROM tools)||' tools count...</h4>';
+SELECT '<h4>'||(SELECT COUNT(*) FROM plugins)||' plugins count...</h4>';
+--SELECT '<h1>UPDATE SQL SCRIPT DONE</h1>';
+SELECT '<h1>UPDATE SCRIPT RUNNING</h1>';
 PRAGMA foreign_keys=OFF;
 BEGIN TRANSACTION;
 CREATE TABLE applications (
@@ -186,3 +200,10 @@ INSERT INTO sqlite_sequence VALUES('plugins',3);
 INSERT INTO sqlite_sequence VALUES('applications',12);
 PRAGMA writable_schema=OFF;
 COMMIT;
+
+SELECT '<h4>'||(SELECT COUNT(*) FROM applications)||' applications count...</h4>';
+SELECT '<h4>'||(SELECT COUNT(*) FROM services)||' services count...</h4>';
+SELECT '<h4>'||(SELECT COUNT(*) FROM tools)||' tools count...</h4>';
+SELECT '<h4>'||(SELECT COUNT(*) FROM plugins)||' plugins count...</h4>';
+--SELECT '<h1>UPDATE SQL SCRIPT DONE</h1>';
+SELECT '<h1>SQL SCRIPT DONE</h1>';
