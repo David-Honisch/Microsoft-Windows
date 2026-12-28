@@ -1,5 +1,18 @@
 # LC2Overview.exe
 
+LC2OverView ist ein lokales Dashboard-System oder Management-Tool, das verschiedene Funktionen zur Verwaltung und Übersicht von Anwendungen, Diensten und Ressourcen bietet. 
+
+Es ermöglicht:
+
+1. **Katalogverwaltung**: Durchsuchung eines lokalen Katalogs nach Anwendungen, Werkzeugen, Diensten und Plugins (z. B. Updates, Konfigurationen)
+2. **Dateimanagement**: Lokale Suche in Dateien und Ordnern nach Namen, Mustern oder Inhalten
+3. **Dokumentation & Recherche**: Web-Suche für aktuelle Informationen, Versionen oder Fakten zu bestimmten Themen
+4. **Praktische Tools**: Übersetzungsfunktionen, mathematische Berechnungen, Zeitinformationen
+5. **Zugriff auf externe Ressourcen**: Öffnen von Katalogeinträgen, URLs, HTML-Dateien oder Anwendungen über eine öffentliche API
+
+Das System ist besonders nützlich für Teams oder Organisationen, die eine zentrale Übersicht über verfügbare Softwarekomponenten und deren Konfiguration benötigen, 
+ohne dabei manuell durch verschiedene Systeme navigieren zu müssen.
+
 ## usage
 
 the following required arguments are:
