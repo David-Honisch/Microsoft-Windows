@@ -29,7 +29,7 @@ ohne dabei manuell durch verschiedene Systeme navigieren zu müssen.
 - https://github.com/David-Honisch/Microsoft-Windows/tree/master/LC2Overview
 - https://github.com/David-Honisch/Microsoft-Windows/raw/refs/heads/master/LC2Overview/LC2Overviewinstall.exe
 
-<a href="LC2Overview/example.jpg"><img src="LC2Overview/example.jpg" alt="LC2Overview Screenshot" width="100%" /></a>
+<a href="LC2Overview/"><img src="LC2Overview/example.jpg" alt="LC2Overview - Now with AI support Screenshot" width="100%" /></a>
 
 
 ### LC2Navigator2026 (tiny Main project)
