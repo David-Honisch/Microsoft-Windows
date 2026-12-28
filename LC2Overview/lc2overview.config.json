@@ -1,0 +1,192 @@
+{
+  "app": {
+    "documentTitle": "",
+    "mobileBreakpoint": 980,
+    "recentTopicsLimit": 8,
+    "recentArticlesLimit": 6,
+    "quickTopicIds": [
+      "1",
+      "2",
+      "7",
+      "20",
+      "21",
+      "24",
+      "4",
+      "14"
+    ],
+    "newsTopicTable": "neues",
+    "newsItemCount": 6
+  },
+  "window": {
+    "width": 1440,
+    "height": 920,
+    "minWidth": 900,
+    "minHeight": 600,
+    "backgroundColor": "#0c1218",
+    "autoHideMenuBar": true
+  },
+  "site": {
+    "origin": "https://www.letztechance.org",
+    "apiPath": "/webservices/client.php"
+  },
+  "request": {
+    "timeoutMs": 20000,
+    "userAgent": ""
+  },
+  "cache": {
+    "indexSeconds": 300,
+    "listSeconds": 120,
+    "readSeconds": 600
+  },
+  "i18n": {
+    "defaultLanguage": "de",
+    "fallbackLanguage": "de",
+    "availableLanguages": [
+      "de",
+      "en",
+      "fr"
+    ],
+    "languageNames": {
+      "de": "Deutsch",
+      "en": "English",
+      "fr": "Français"
+    },
+    "translations": {}
+  },
+  "debug": {
+    "enabled": false,
+    "openDevTools": false,
+    "logIpc": true,
+    "logToFile": false
+  },
+  "ui": {
+    "showHero": true,
+    "showNews": true,
+    "showQuickLinks": true,
+    "showRecent": true,
+    "showWebsiteButton": true,
+    "showLanguageSelect": true,
+    "showHistoryButtons": true
+  },
+  "runtime": {
+    "base": "app",
+    "folder": "runtime",
+    "sqlMaxRows": 1000,
+    "downloadTimeoutMs": 300000,
+    "keepDownloads": true,
+    "execTimeoutMs": 0
+  },
+  "script": {
+    "database": "../../lc2overview.sqlite",
+    "sqliteExecutable": "sqlite3.exe",
+    "tables": [
+      "applications",
+      "tools",
+      "services",
+      "plugins",
+      "settings",
+      "catalog_downloads"
+    ],
+    "defaultTable": "applications",
+    "defaultArgs": "'select * from applications'",
+    "downloads": {
+      "enabled": true,
+      "timeoutMs": 300000,
+      "retries": 2,
+      "keepArchives": false
+    },
+    "commands": {
+      "timeoutMs": 0,
+      "stopOnError": false
+    },
+    "replaceExisting": "skip",
+    "confirmDelete": false,
+    "logSettings": true
+  },
+  "catalog": {
+    "autoCheckUpdates": false,
+    "seedDemoArchives": true,
+    "confirmExtract": "auto",
+    "confirmDelete": "auto",
+    "startupDownloads": {
+      "enabled": true,
+      "delayMs": 1500
+    }
+  },
+  "explorer": {
+    "showHiddenDefault": false,
+    "maxEntries": 5000,
+    "dualPaneDefault": false,
+    "confirmDelete": true
+  },
+  "calendar": {
+    "enabled": true,
+    "defaultView": "dayGridMonth",
+    "firstDay": 1,
+    "site": {
+      "enabled": true,
+      "cacheSeconds": 300,
+      "concurrency": 6,
+      "maxTopics": 300
+    },
+    "sql": {
+      "enabled": true,
+      "maxRowsPerTable": 300,
+      "maxEvents": 600
+    },
+    "openCalendar": {
+      "enabled": true,
+      "origin": "http://localhost:10085",
+      "clientHeader": "lc2overview",
+      "timeoutMs": 6000
+    }
+  },
+  "ai": {
+    "enabled": true,
+    "provider": "ollama",
+    "baseUrl": "http://localhost:11434",
+    "apiKey": "",
+    "model": "qwen3.5:4b",
+    "temperature": 0.2,
+    "maxTokens": 2048,
+    "timeoutMs": 60000,
+    "systemPrompt": "",
+    "agent": {
+      "maxSteps": 5,
+      "useWebsearch": true,
+      "useTools": true
+    },
+    "websearch": {
+      "enabled": true,
+      "provider": "duckduckgo",
+      "baseUrl": "",
+      "apiKey": "",
+      "maxResults": 5,
+      "timeoutMs": 15000
+    },
+    "generator": {
+      "useWebsearch": true,
+      "maxSteps": 4,
+      "systemPrompt": ""
+    },
+    "tools": {
+      "enabled": true,
+      "localRoot": "",
+      "localSearchMaxResults": 30,
+      "maxFileSizeKb": 512
+    },
+    "translate": {
+      "provider": "llm",
+      "baseUrl": "",
+      "apiKey": "",
+      "defaultTarget": "en",
+      "timeoutMs": 20000
+    }
+  },
+  "editor": {
+    "maxFileSizeKb": 2048,
+    "tabSize": 2,
+    "wordWrap": false,
+    "fontSize": 13
+  }
+}
