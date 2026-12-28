@@ -13,10 +13,14 @@ Es ermöglicht:
 Das System ist besonders nützlich für Teams oder Organisationen, die eine zentrale Übersicht über verfügbare Softwarekomponenten und deren Konfiguration benötigen, 
 ohne dabei manuell durch verschiedene Systeme navigieren zu müssen.
 
+- https://github.com/David-Honisch/Microsoft-Windows/tree/master/LC2Overview
+- https://github.com/David-Honisch/Microsoft-Windows/raw/refs/heads/master/LC2Overview/LC2Overviewinstall.exe
+
+
 ## usage
 
 the following required arguments are:
--
+- ollama http://localhost:11434 and qwen3.5:4b for example
 
 ## Download Installer
 
