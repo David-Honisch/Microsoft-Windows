@@ -11,9 +11,30 @@
 
 ## Projects
 
-### LC2Navigator2026 (Main project)
+# LC2Overview - Brand new Official LC Navigator
 
-This is my main project. It is sqlite database based multi application project
+LC2OverView ist ein lokales Dashboard-System oder Management-Tool, das verschiedene Funktionen zur Verwaltung und Übersicht von Anwendungen, Diensten und Ressourcen bietet. 
+
+Es ermöglicht:
+
+1. **Katalogverwaltung**: Durchsuchung eines lokalen Katalogs nach Anwendungen, Werkzeugen, Diensten und Plugins (z. B. Updates, Konfigurationen)
+2. **Dateimanagement**: Lokale Suche in Dateien und Ordnern nach Namen, Mustern oder Inhalten
+3. **Dokumentation & Recherche**: Web-Suche für aktuelle Informationen, Versionen oder Fakten zu bestimmten Themen
+4. **Praktische Tools**: Übersetzungsfunktionen, mathematische Berechnungen, Zeitinformationen
+5. **Zugriff auf externe Ressourcen**: Öffnen von Katalogeinträgen, URLs, HTML-Dateien oder Anwendungen über eine öffentliche API
+
+Das System ist besonders nützlich für Teams oder Organisationen, die eine zentrale Übersicht über verfügbare Softwarekomponenten und deren Konfiguration benötigen, 
+ohne dabei manuell durch verschiedene Systeme navigieren zu müssen.
+
+- https://github.com/David-Honisch/Microsoft-Windows/tree/master/LC2Overview
+- https://github.com/David-Honisch/Microsoft-Windows/raw/refs/heads/master/LC2Overview/LC2Overviewinstall.exe
+
+<a href="LC2Overview/example.jpg"><img src="LC2Overview/example.jpg" alt="LC2Overview Screenshot" width="100%" /></a>
+
+
+### LC2Navigator2026 (tiny Main project)
+
+This is my old project. It is sqlite database based multi application project
 with many features and plugins. See subfolders for more information.
 
 Is now my official desktop application
@@ -53,12 +74,13 @@ https://github.com/David-Honisch/Microsoft-Windows/tree/master/docs
 
 ## Latest Projects:
 
-- https://github.com/David-Honisch/Microsoft-Windows/tree/master/lc2stream-sha256-cli
-- https://github.com/David-Honisch/Microsoft-Windows/tree/master/lc2install2027
-
+- https://github.com/David-Honisch/Microsoft-Windows/tree/master/LC2Overview
 
 ### more Projects:
 
+- https://github.com/David-Honisch/Microsoft-Windows/tree/master/LC2Overview
+- https://github.com/David-Honisch/Microsoft-Windows/tree/master/lc2stream-sha256-cli
+- https://github.com/David-Honisch/Microsoft-Windows/tree/master/lc2install2027
 - https://github.com/David-Honisch/Microsoft-Windows/tree/master/lc2mcp_relay - web llm and mcp server connector and inspector
 - https://github.com/David-Honisch/Microsoft-Windows/tree/master/lc2commander - My new simple File Explorer forking norton commander ui
 - https://github.com/David-Honisch/Microsoft-Windows/tree/master/lc-installer

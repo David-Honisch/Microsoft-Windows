@@ -16,6 +16,7 @@ ohne dabei manuell durch verschiedene Systeme navigieren zu müssen.
 - https://github.com/David-Honisch/Microsoft-Windows/tree/master/LC2Overview
 - https://github.com/David-Honisch/Microsoft-Windows/raw/refs/heads/master/LC2Overview/LC2Overviewinstall.exe
 
+<a href="example.jpg"><img src="example.jpg" alt="LC2Overview now with AI Screenshot" width="100%" /></a>
 
 ## usage
 
